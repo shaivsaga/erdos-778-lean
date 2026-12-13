@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos778.erdos_778.variants.clique_succ",
+    "Erdos778.erdos_778.variants.clique_add_three",
+    "Erdos778.erdos_778.variants.clique_density",
+    "Erdos778.clique_three"
+  ],
+  "definition_names": [
+    "Set.lowerDensity",
+    "Erdos778.FirstWins",
+    "Erdos778.BiasedFirstWins",
+    "Erdos778.AliceWinsClique"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

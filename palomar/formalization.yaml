@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Erdős 778. Clique game successor exclusions and lower density
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: If Alice can force a strictly larger clique than Bob on the complete graph with n vertices
+    for some n ≥ 2, then Bob prevents her from doing so on n + 1 and n + 2 vertices; for n ≥ 3, Bob also
+    prevents her on n + 3 vertices. Consequently the set of n for which Bob wins has lower density at
+    least 3/4.
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C57
+  - 91A43
+sources:
+- title: On a clique-building game of Erdős
+  authors:
+  - Alexandru Malekshahian
+  - Sam Spiro
+  id: https://arxiv.org/abs/2410.18304
+  location: Theorem 1, Propositions 5–7, and Remark 8
+  type: preprint
+  relationship: formalizes
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/ErdosProblems/778.lean
+  relationship: builds-on
+  note: Formalizes the exact upstream clique_succ, clique_add_three, and clique_density statements, plus
+    the strengthened clique_three threshold (n ≥ 3).
+status:
+  scope: Covers clique_succ (n ≥ 2), clique_add_three (n ≥ 25), clique_three (n ≥ 3), and clique_density
+    (≥ 3/4). Whether Bob wins the clique game for every n ≥ 3 remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: Erdos778.erdos_778.variants.clique_succ
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Erdos778.erdos_778.variants.clique_add_three
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Erdos778.erdos_778.variants.clique_density
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: Erdos778.clique_three
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default,
+    con-ron, nanoda).
+alignment:
+  namespace: Erdos778
+  definitions:
+  - Set.lowerDensity
+  - Erdos778.FirstWins
+  - Erdos778.BiasedFirstWins
+  - Erdos778.AliceWinsClique
+  statements:
+  - Erdos778.erdos_778.variants.clique_succ
+  - Erdos778.erdos_778.variants.clique_add_three
+  - Erdos778.erdos_778.variants.clique_density
+  - Erdos778.clique_three
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.
